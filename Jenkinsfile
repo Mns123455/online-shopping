@@ -1,6 +1,10 @@
-
+```groovy
 pipeline {
     agent any
+
+    environment {
+        KUBECONFIG = 'C:\\Users\\K.Premchand\\.kube\\config'
+    }
 
     stages {
         stage('Git Checkout') {
@@ -23,6 +27,7 @@ pipeline {
 
         stage('Kubernetes Deployment') {
             steps {
+                bat 'kubectl config current-context'
                 bat 'kubectl apply -f kubernetes/deployment.yaml'
                 bat 'kubectl apply -f kubernetes/service.yaml'
             }
@@ -37,4 +42,4 @@ pipeline {
         }
     }
 }
-
+```
